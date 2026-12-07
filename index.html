@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="pageTitle">PANORA - Smart Shopping</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            panora: {
+              green: "#16845B",
+              dark: "#103D2D",
+              light: "#EAF6EF",
+              orange: "#FF9D45"
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-[#F8FAF8] text-gray-800">
+
+  <!-- Announcement -->
+  <div class="bg-panora-dark text-white text-center py-2 text-sm" data-i18n="announcement">
+    🌿 Smart shopping, better living — Welcome to PANORA!
+  </div>
+
+  <!-- Navbar -->
+  <header class="bg-white sticky top-0 z-40 shadow-sm">
+    <nav class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between gap-5">
+      <a href="#" class="text-3xl font-black text-panora-green">PANORA<span class="text-panora-orange">.</span></a>
+
+      <div class="hidden md:flex gap-7 font-medium text-sm">
+        <a href="#home" class="hover:text-panora-green" data-i18n="navHome">Home</a>
+        <a href="#categories" class="hover:text-panora-green" data-i18n="navCategories">Categories</a>
+        <a href="#shop" class="hover:text-panora-green" data-i18n="navShop">Shop</a>
+        <a href="#offers" class="hover:text-panora-green" data-i18n="navOffers">Offers</a>
+        <a href="#budget" class="hover:text-panora-green" data-i18n="navBudget">Smart Budget</a>
+        <a href="#dashboard" class="hover:text-panora-green" data-i18n="navDashboard">Dashboard</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <label for="language-select" class="sr-only" data-i18n="languageLabel">Language</label>
+        <select id="language-select" onchange="setLanguage(this.value)"
+          class="border border-panora-green text-panora-green px-3 py-2 rounded-full text-sm font-semibold"
+          aria-label="Language" data-i18n-aria-label="languageLabel">
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+          <option value="fr">Français</option>
+        </select>
+        <button onclick="showFavorites()" class="text-xl relative" aria-label="Favorites" data-i18n-aria-label="favoritesAriaLabel">
+          ♡ <span id="fav-count" class="text-xs">0</span>
+        </button>
+        <button onclick="toggleCart()" class="bg-panora-green text-white px-4 py-2 rounded-full text-sm">
+          🛒 <span id="cart-count">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section id="home" class="max-w-7xl mx-auto px-5 py-10">
+      <div class="bg-panora-light rounded-[32px] overflow-hidden grid md:grid-cols-2 items-center">
+        <div class="p-8 md:p-14">
+          <span class="bg-white text-panora-green px-4 py-2 rounded-full text-sm font-semibold" data-i18n="heroBadge">
+            YOUR SMART MARKET
+          </span>
+          <h1 class="text-4xl md:text-6xl font-black leading-tight mt-6 text-panora-dark">
+            <span data-i18n="heroTitleFirst">Shop smarter.</span><br>
+            <span class="text-panora-green" data-i18n="heroTitleSecond">Live better.</span>
+          </h1>
+          <p class="text-gray-600 mt-5 leading-7 max-w-md" data-i18n="heroDescription">
+            Everything you need in one place. Discover fresh products,
+            amazing offers and shop without exceeding your budget.
+          </p>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a href="#shop" class="bg-panora-green text-white px-7 py-3 rounded-full font-semibold" data-i18n="startShopping">
+              Start Shopping →
+            </a>
+            <a href="#budget" class="bg-white text-panora-dark px-7 py-3 rounded-full font-semibold" data-i18n="myBudget">
+              My Budget
+            </a>
+          </div>
+          <div class="flex gap-8 mt-10">
+            <div><strong class="text-2xl text-panora-dark">100+</strong><p class="text-xs text-gray-500" data-i18n="metricProducts">Products</p></div>
+            <div><strong class="text-2xl text-panora-dark" data-i18n="metricSmart">Smart</strong><p class="text-xs text-gray-500" data-i18n="metricBudgetSystem">Budget system</p></div>
+            <div><strong class="text-2xl text-panora-dark" data-i18n="metricEasy">Easy</strong><p class="text-xs text-gray-500" data-i18n="metricShopping">Shopping</p></div>
+          </div>
+        </div>
+
+        <div class="p-8 flex justify-center">
+          <img
+            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=85"
+            alt="Colorful fresh salad with vegetables" data-i18n-alt="heroImageAlt"
+            class="rounded-[28px] w-full h-80 md:h-[430px] object-cover shadow-lg">
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="max-w-7xl mx-auto px-5 py-10">
+      <div class="flex justify-between items-end mb-7">
+        <div>
+          <p class="text-panora-green font-semibold text-sm" data-i18n="categoriesEyebrow">EXPLORE</p>
+          <h2 class="text-3xl font-black mt-1" data-i18n="categoriesTitle">Shop by category</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+        <button onclick="filterCategory('All')" class="category-btn bg-white rounded-2xl p-5 shadow-sm hover:shadow-md">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=320&h=320&q=80"
+            alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover mx-auto shadow-sm">
+          <p class="font-semibold mt-3" data-i18n="categoryAll">All</p>
+        </button>
+        <button onclick="filterCategory('Fruits')" class="category-btn bg-white rounded-2xl p-5 shadow-sm hover:shadow-md">
+          <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=320&h=320&q=80"
+            alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover mx-auto shadow-sm">
+          <p class="font-semibold mt-3" data-i18n="categoryFruits">Fruits</p>
+        </button>
+        <button onclick="filterCategory('Vegetables')" class="category-btn bg-white rounded-2xl p-5 shadow-sm hover:shadow-md">
+          <img src="https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=320&h=320&q=80"
+            alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover mx-auto shadow-sm">
+          <p class="font-semibold mt-3" data-i18n="categoryVegetables">Vegetables</p>
+        </button>
+        <button onclick="filterCategory('Dairy')" class="category-btn bg-white rounded-2xl p-5 shadow-sm hover:shadow-md">
+          <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=320&h=320&q=80"
+            alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover mx-auto shadow-sm">
+          <p class="font-semibold mt-3" data-i18n="categoryDairy">Dairy</p>
+        </button>
+        <button onclick="filterCategory('Drinks')" class="category-btn bg-white rounded-2xl p-5 shadow-sm hover:shadow-md">
+          <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=320&h=320&q=80"
+            alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover mx-auto shadow-sm">
+          <p class="font-semibold mt-3" data-i18n="categoryDrinks">Drinks</p>
+        </button>
+        <button onclick="filterCategory('Bakery')" class="category-btn bg-white rounded-2xl p-5 shadow-sm hover:shadow-md">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=320&h=320&q=80"
+            alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover mx-auto shadow-sm">
+          <p class="font-semibold mt-3" data-i18n="categoryBakery">Bakery</p>
+        </button>
+        <button onclick="filterCategory('Meals')" class="category-btn bg-white rounded-2xl p-5 shadow-sm hover:shadow-md">
+          <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=320&h=320&q=80"
+            alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover mx-auto shadow-sm">
+          <p class="font-semibold mt-3" data-i18n="categoryMeals">Meals</p>
+        </button>
+        <button onclick="filterCategory('Fast Food')" class="category-btn bg-white rounded-2xl p-5 shadow-sm hover:shadow-md">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=320&h=320&q=80"
+            alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover mx-auto shadow-sm">
+          <p class="font-semibold mt-3" data-i18n="categoryFastFood">Fast Food</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Budget -->
+    <section id="budget" class="max-w-7xl mx-auto px-5 py-10">
+      <div class="bg-panora-dark rounded-[28px] p-7 md:p-10 text-white">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <span class="text-green-300 font-semibold text-sm" data-i18n="budgetBadge">PANORA EXCLUSIVE</span>
+            <h2 class="text-3xl md:text-4xl font-black mt-3">
+              <span data-i18n="budgetHeadlineFirst">Your money.</span><br>
+              <span data-i18n="budgetHeadlineSecond">Your rules.</span>
+            </h2>
+            <p class="text-gray-300 mt-4" data-i18n="budgetDescription">Set your shopping budget and keep track of every dirham.</p>
+          </div>
+          <div class="bg-white text-gray-800 p-6 rounded-2xl">
+            <label for="budget-input" class="font-semibold text-sm" data-i18n="budgetInputLabel">Enter your budget (DH)</label>
+            <div class="flex gap-2 mt-2">
+              <input id="budget-input" type="number" min="1" placeholder="Example: 500" data-i18n-placeholder="budgetInputPlaceholder"
+                class="w-full min-w-0 border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-500">
+              <button onclick="setBudget()" class="bg-panora-green text-white px-5 rounded-xl font-semibold" data-i18n="setBudget">
+                Set
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mt-6">
+              <div class="bg-panora-light p-4 rounded-xl">
+                <p class="text-gray-500 text-xs" data-i18n="yourBudget">Your budget</p>
+                <p class="text-2xl font-black text-panora-dark"><span id="budget-value">0</span> <span data-i18n="currency">DH</span></p>
+              </div>
+              <div class="bg-orange-50 p-4 rounded-xl">
+                <p class="text-gray-500 text-xs" data-i18n="remaining">Remaining</p>
+                <p class="text-2xl font-black text-orange-600"><span id="remaining">0</span> <span data-i18n="currency">DH</span></p>
+              </div>
+            </div>
+            <div class="bg-gray-200 h-3 rounded-full mt-5 overflow-hidden">
+              <div id="budget-progress" class="bg-panora-green h-full w-0 transition-all duration-300"></div>
+            </div>
+            <p id="budget-message" class="text-xs text-gray-500 mt-3" data-i18n="budgetMessageInitial">Set your budget to get started.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer dashboard -->
+    <section id="dashboard" class="max-w-7xl mx-auto px-5 py-10">
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-5 mb-7">
+        <div>
+          <p class="text-panora-green font-bold text-sm" data-i18n="dashboardEyebrow">MY OVERVIEW</p>
+          <h2 class="text-3xl font-black mt-1" data-i18n="dashboardTitle">My shopping dashboard</h2>
+          <p class="text-gray-500 text-sm mt-2" data-i18n="dashboardDescription">
+            A live summary of this shopping session. This demo does not save account data.
+          </p>
+        </div>
+        <a href="#shop" class="bg-panora-green text-white px-6 py-3 rounded-full font-semibold"
+          data-i18n="dashboardShopButton">Browse products →</a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="bg-white p-5 rounded-2xl shadow-sm">
+          <div class="text-3xl">🛍️</div>
+          <p class="text-sm text-gray-500 mt-3" data-i18n="dashboardBasketLabel">Products in basket</p>
+          <p id="dashboard-item-count" class="text-2xl font-black text-panora-dark mt-1">0</p>
+        </article>
+        <article class="bg-white p-5 rounded-2xl shadow-sm">
+          <div class="text-3xl">♡</div>
+          <p class="text-sm text-gray-500 mt-3" data-i18n="dashboardFavoritesLabel">Saved favorites</p>
+          <p id="dashboard-favorites-count" class="text-2xl font-black text-panora-dark mt-1">0</p>
+        </article>
+        <article class="bg-white p-5 rounded-2xl shadow-sm">
+          <div class="text-3xl">💰</div>
+          <p class="text-sm text-gray-500 mt-3" data-i18n="dashboardRemainingLabel">Budget remaining</p>
+          <p id="dashboard-budget-remaining" class="text-2xl font-black text-panora-dark mt-1" data-i18n="dashboardBudgetUnset">Not set</p>
+        </article>
+        <article class="bg-white p-5 rounded-2xl shadow-sm">
+          <div class="text-3xl">💳</div>
+          <p class="text-sm text-gray-500 mt-3" data-i18n="dashboardTotalLabel">Amount due</p>
+          <p id="dashboard-total" class="text-2xl font-black text-panora-dark mt-1">0 DH</p>
+        </article>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm mt-5">
+        <div class="flex justify-between items-center gap-3 mb-3">
+          <h3 class="font-bold" data-i18n="dashboardBudgetProgress">Budget progress</h3>
+          <span id="dashboard-budget-percent" class="text-sm font-semibold text-panora-green">0%</span>
+        </div>
+        <div class="bg-gray-200 h-3 rounded-full overflow-hidden">
+          <div id="dashboard-progress" class="bg-panora-green h-full w-0 transition-all duration-300"></div>
+        </div>
+        <p id="dashboard-budget-status" class="text-sm text-gray-500 mt-3" data-i18n="budgetMessageInitial">
+          Set your budget to get started.
+        </p>
+      </div>
+    </section>
+
+    <!-- Offers -->
+    <section id="offers" class="max-w-7xl mx-auto px-5 py-8">
+      <div class="bg-orange-50 rounded-3xl p-7 flex flex-col sm:flex-row justify-between items-center gap-5">
+        <div>
+          <span class="text-orange-600 font-bold text-sm" data-i18n="offersEyebrow">SPECIAL DEALS</span>
+          <h2 class="text-2xl md:text-3xl font-black mt-2" data-i18n="offersTitle">Save on our special offers!</h2>
+          <p class="text-gray-500 mt-2" data-i18n="offersDescription">Look for the discount badge on products.</p>
+        </div>
+        <button onclick="showPromotions()" class="bg-panora-orange text-white px-7 py-3 rounded-full font-bold" data-i18n="offersButton">
+          Explore offers →
+        </button>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop" class="max-w-7xl mx-auto px-5 py-12">
+      <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-5 mb-7">
+        <div>
+          <p class="text-panora-green font-bold text-sm" data-i18n="shopEyebrow">OUR COLLECTION</p>
+          <h2 class="text-3xl font-black mt-1" data-i18n="shopTitle">Discover our products</h2>
+          <p class="text-gray-500 text-sm mt-2" data-i18n="shopDescription">Find everything you need.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="search-input" oninput="searchProducts()" type="search"
+            placeholder="Search products..." data-i18n-placeholder="searchPlaceholder"
+            class="border bg-white rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-500">
+          <select id="sort-select" onchange="sortProducts()" class="border bg-white rounded-xl px-4 py-3">
+            <option value="default" data-i18n="sortDefault">Sort by</option>
+            <option value="low" data-i18n="sortLow">Price: Low to High</option>
+            <option value="high" data-i18n="sortHigh">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"></div>
+      <p id="empty-message" class="hidden text-center text-gray-500 py-10" data-i18n="noProducts">No products found.</p>
+    </section>
+
+    <!-- Why Panora -->
+    <section class="max-w-7xl mx-auto px-5 py-10">
+      <h2 class="text-3xl font-black text-center mb-8" data-i18n="whyTitle">Why choose PANORA?</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white p-6 rounded-2xl text-center shadow-sm">
+          <div class="text-4xl">💰</div><h3 class="font-bold mt-3" data-i18n="featureBudgetTitle">Budget Control</h3>
+          <p class="text-sm text-gray-500 mt-2" data-i18n="featureBudgetDescription">Keep your expenses under control.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl text-center shadow-sm">
+          <div class="text-4xl">🛒</div><h3 class="font-bold mt-3" data-i18n="featureShoppingTitle">Easy Shopping</h3>
+          <p class="text-sm text-gray-500 mt-2" data-i18n="featureShoppingDescription">Find everything in one place.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl text-center shadow-sm">
+          <div class="text-4xl">❤️</div><h3 class="font-bold mt-3" data-i18n="featureFavoritesTitle">Your Favorites</h3>
+          <p class="text-sm text-gray-500 mt-2" data-i18n="featureFavoritesDescription">Save the products you love.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl text-center shadow-sm">
+          <div class="text-4xl">🌱</div><h3 class="font-bold mt-3" data-i18n="featureChoicesTitle">Smart Choices</h3>
+          <p class="text-sm text-gray-500 mt-2" data-i18n="featureChoicesDescription">Shop better, waste less.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cart drawer -->
+  <div id="cart-overlay" onclick="toggleCart()"
+    class="hidden fixed inset-0 bg-black/40 z-50"></div>
+
+  <aside id="cart-panel"
+    class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white z-[60] shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b flex justify-between items-center">
+      <h2 class="text-2xl font-black"><span data-i18n="basketTitle">My Basket</span> 🛒</h2>
+      <button onclick="toggleCart()" class="text-2xl">×</button>
+    </div>
+    <div id="cart-items" class="p-5 flex-1 overflow-y-auto">
+      <p class="text-center text-gray-400 mt-10" data-i18n="basketEmpty">Your basket is empty.</p>
+    </div>
+    <div class="p-6 border-t">
+      <label for="delivery-address" class="block font-semibold text-sm mb-2" data-i18n="deliveryAddress">
+        Delivery address
+      </label>
+      <textarea
+        id="delivery-address"
+        rows="2"
+        placeholder="Enter your full delivery address" data-i18n-placeholder="deliveryPlaceholder"
+        class="w-full border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-500 resize-none"></textarea>
+      <p class="text-sm text-gray-500 mt-1 mb-4" data-i18n="fixedDeliveryFee">Fixed delivery fee: 20 DH</p>
+      <div class="mb-4">
+        <label for="promo-code" class="block font-semibold text-sm mb-2" data-i18n="promoCodeLabel">
+          Promo code
+        </label>
+        <div class="flex gap-2">
+          <input id="promo-code" type="text" autocomplete="off" autocapitalize="characters"
+            placeholder="Enter promo code" data-i18n-placeholder="promoCodePlaceholder"
+            class="w-full min-w-0 border rounded-xl px-4 py-2 outline-none focus:ring-2 focus:ring-green-500">
+          <button onclick="applyPromoCode()" class="bg-panora-dark text-white px-4 rounded-xl font-semibold"
+            data-i18n="applyPromo">Apply</button>
+        </div>
+        <p id="promo-message" class="text-sm mt-2" role="status" aria-live="polite"></p>
+      </div>
+      <div class="flex justify-between text-sm text-gray-600">
+        <span data-i18n="subtotal">Subtotal</span><span><span id="cart-subtotal">0</span> <span data-i18n="currency">DH</span></span>
+      </div>
+      <div id="promo-discount-row" class="hidden flex justify-between text-sm text-green-700 mt-2">
+        <span data-i18n="promoDiscount">Promo discount</span>
+        <span>-<span id="cart-promo-discount">0</span> <span data-i18n="currency">DH</span></span>
+      </div>
+      <div class="flex justify-between text-sm text-gray-600 mt-2 mb-3">
+        <span data-i18n="delivery">Delivery</span><span><span id="cart-delivery-fee">0</span> <span data-i18n="currency">DH</span></span>
+      </div>
+      <div class="flex justify-between text-lg font-bold">
+        <span data-i18n="total">Total</span><span><span id="cart-total">0</span> <span data-i18n="currency">DH</span></span>
+      </div>
+      <p id="cart-budget-warning" class="text-sm text-red-500 mt-2"></p>
+      <button onclick="checkout()" class="w-full bg-panora-green text-white py-4 rounded-xl mt-5 font-bold">
+        <span data-i18n="continue">Continue →</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Favorites -->
+  <div id="favorites-modal" class="hidden fixed inset-0 z-[70] bg-black/50 p-4 items-center justify-center">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-lg max-h-[80vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-5">
+        <h2 class="text-2xl font-black"><span data-i18n="favoritesTitle">My Favorites</span> ♡</h2>
+        <button onclick="closeFavorites()" class="text-2xl">×</button>
+      </div>
+      <div id="favorites-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-panora-dark text-white px-6 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition z-[100]">
+    <span data-i18n="toastDefault">Added successfully!</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-panora-dark text-white mt-16">
+    <div class="max-w-7xl mx-auto px-5 py-12 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <div>
+        <h2 class="text-3xl font-black text-green-300">PANORA.</h2>
+        <p class="text-gray-300 text-sm mt-4" data-i18n="footerDescription">Your smart shopping destination. Shop with confidence and control.</p>
+      </div>
+      <div><h3 class="font-bold mb-4" data-i18n="footerExplore">Explore</h3><p class="text-gray-300 text-sm space-y-2"><span data-i18n="navHome">Home</span><br><span data-i18n="navCategories">Categories</span><br><span data-i18n="navShop">Shop</span><br><span data-i18n="navOffers">Offers</span><br><span data-i18n="navDashboard">Dashboard</span></p></div>
+      <div><h3 class="font-bold mb-4" data-i18n="footerCustomerCare">Customer Care</h3><p class="text-gray-300 text-sm"><span data-i18n="contactUs">Contact us</span><br><span data-i18n="faq">FAQ</span><br><span data-i18n="deliveryInformation">Delivery information</span></p></div>
+      <div><h3 class="font-bold mb-4" data-i18n="footerStayConnected">Stay connected</h3><p class="text-gray-300 text-sm">Instagram<br>Facebook<br>TikTok</p></div>
+    </div>
+    <div class="border-t border-white/10 text-center text-gray-400 text-sm py-5">
+      <span data-i18n="copyright">© 2026 PANORA. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
