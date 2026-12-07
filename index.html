@@ -382,7 +382,149 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-panora-dark text-white px-6 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition z-[100]">
     <span data-i18n="toastDefault">Added successfully!</span>
   </div>
+<!-- Courier Registration -->
+<section id="courier-registration"
+  class="max-w-7xl mx-auto px-5 py-12">
 
+  <div class="bg-panora-light rounded-[32px] overflow-hidden grid md:grid-cols-2">
+
+    <!-- Left side -->
+    <div class="p-8 md:p-12 flex flex-col justify-center">
+
+      <span class="text-panora-green font-bold text-sm tracking-widest">
+        JOIN OUR TEAM
+      </span>
+
+      <h2 class="text-3xl md:text-4xl font-black text-panora-dark mt-3">
+        Become a PANORA Courier
+      </h2>
+
+      <p class="text-gray-600 leading-7 mt-4">
+        Do you enjoy being on the move? Join our delivery team
+        and help customers receive their favorite products.
+        Fill in the form and send us your application.
+      </p>
+
+      <div class="mt-7 space-y-3 text-sm text-panora-dark">
+        <p>✓ Flexible delivery opportunities</p>
+        <p>✓ Friendly local team</p>
+        <p>✓ Help bring shopping to customers</p>
+      </div>
+
+    </div>
+
+    <!-- Right side: Registration form -->
+    <div class="bg-white p-7 md:p-10">
+
+      <h3 class="text-2xl font-black text-panora-dark mb-2">
+        Courier Registration
+      </h3>
+
+      <p class="text-sm text-gray-500 mb-6">
+        Complete your details below.
+      </p>
+
+      <form id="courier-form"
+        onsubmit="registerCourier(event)"
+        class="space-y-4">
+
+        <div>
+          <label for="courier-name"
+            class="block text-sm font-semibold mb-1">
+            Full name
+          </label>
+
+          <input id="courier-name"
+            name="name"
+            type="text"
+            required
+            minlength="2"
+            placeholder="Enter your full name"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-panora-green">
+        </div>
+
+        <div>
+          <label for="courier-phone"
+            class="block text-sm font-semibold mb-1">
+            Phone number
+          </label>
+
+          <input id="courier-phone"
+            name="phone"
+            type="tel"
+            required
+            placeholder="06XXXXXXXX"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-panora-green">
+        </div>
+
+        <div>
+          <label for="courier-city"
+            class="block text-sm font-semibold mb-1">
+            City
+          </label>
+
+          <input id="courier-city"
+            name="city"
+            type="text"
+            required
+            placeholder="Your city"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-panora-green">
+        </div>
+
+        <div>
+          <label for="courier-vehicle"
+            class="block text-sm font-semibold mb-1">
+            Delivery vehicle
+          </label>
+
+          <select id="courier-vehicle"
+            name="vehicle"
+            required
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-panora-green">
+
+            <option value="">Choose your vehicle</option>
+            <option value="Bicycle">Bicycle</option>
+            <option value="Motorcycle">Motorcycle</option>
+            <option value="Car">Car</option>
+            <option value="On foot">On foot</option>
+
+          </select>
+        </div>
+
+        <div>
+          <label for="courier-email"
+            class="block text-sm font-semibold mb-1">
+            Email address
+          </label>
+
+          <input id="courier-email"
+            name="email"
+            type="email"
+            required
+            placeholder="example@email.com"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-panora-green">
+        </div>
+
+        <button type="submit"
+          class="w-full bg-panora-green hover:bg-panora-dark text-white font-bold py-3.5 rounded-xl transition">
+          Send my application →
+        </button>
+
+        <p id="courier-form-message"
+          class="hidden text-sm text-green-700 bg-green-50 rounded-xl p-3"
+          role="status"
+          aria-live="polite">
+        </p>
+
+        <p class="text-xs text-gray-400">
+          Demo form: applications are not sent or saved to a server yet.
+        </p>
+
+      </form>
+    </div>
+
+  </div>
+</section>
   <!-- Footer -->
   <footer class="bg-panora-dark text-white mt-16">
     <div class="max-w-7xl mx-auto px-5 py-12 grid sm:grid-cols-2 md:grid-cols-4 gap-8">

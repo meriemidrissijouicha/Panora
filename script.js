@@ -1390,3 +1390,26 @@ function showToast(message) {
 
 displayProducts(products);
 updateCart();
+// Courier Registration
+function registerCourier(event) {
+  event.preventDefault();
+
+  const form = document.getElementById("courier-form");
+  const message = document.getElementById("courier-form-message");
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  const courierName =
+    document.getElementById("courier-name").value.trim();
+
+  message.textContent =
+    "Thank you, " + courierName +
+    "! Your application has been completed successfully.";
+
+  message.classList.remove("hidden");
+
+  form.reset();
+}
